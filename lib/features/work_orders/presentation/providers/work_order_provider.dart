@@ -8,8 +8,7 @@ import '../../domain/repositories/work_order_repository.dart';
 class WorkOrderProvider extends ChangeNotifier {
   final WorkOrderRepository _repository;
 
-  WorkOrderProvider({required WorkOrderRepository repository})
-  : _repository = repository {
+  WorkOrderProvider({required this._repository}) {
     loadWorkOrders();
   }
 
@@ -98,7 +97,7 @@ class WorkOrderProvider extends ChangeNotifier {
       createdAt: now,
     );
 
-    await _repository.addWorkOrder(newOrder);
+    await _repository.createWorkOrder(newOrder);
     await loadWorkOrders();
   }
 
@@ -107,7 +106,21 @@ class WorkOrderProvider extends ChangeNotifier {
     String id,
     WorkOrderStatus newStatus,
   ) async {
-    await _repository.updateWorkOrderStatus(id, newStatus);
+    final existing = await _repository.getWorkOrderById(id);
+    if (existing == null) return;
+
+    final updated = existing.copyWith(
+      status: newStatus,
+      updatedAt: DateTime.now(),
+    );
+
+    await _repository.updateWorkOrder(updated);
+    await loadWorkOrders();
+  }
+
+  // Deletes a work order matching [id] through the repository.
+  Future<void> deleteWorkOrder(String id) async {
+    await _repository.deleteWorkOrder(id);
     await loadWorkOrders();
   }
 }
