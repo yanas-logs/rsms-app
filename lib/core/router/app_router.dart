@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/dashboard/presentation/screens/dashboard_screen.dart';
+import '../../features/work_orders/presentation/screens/create_work_order_screen.dart';
 import '../../features/work_orders/presentation/screens/work_orders_screen.dart';
 
+// Application routing configuration using [GoRouter].
 class AppRouter {
   static final GoRouter router = GoRouter(
     initialLocation: '/dashboard',
@@ -22,10 +24,15 @@ class AppRouter {
           ),
         ],
       ),
+      GoRoute(
+        path: '/work-orders/create',
+        builder: (context, state) => const CreateWorkOrderScreen(),
+      ),
     ],
   );
 }
 
+/// Primary navigation shell wrapping top-level destinations.
 class MainShell extends StatelessWidget {
   final Widget child;
   const MainShell({super.key, required this.child});
@@ -33,7 +40,7 @@ class MainShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final location = GoRouterState.of(context).uri.toString();
-    int selectedIndex = location.startsWith('/work-orders') ? 1 : 0;
+    final selectedIndex = location.startsWith('/work-orders') ? 1 : 0;
 
     return Scaffold(
       body: child,
@@ -52,7 +59,7 @@ class MainShell extends StatelessWidget {
           NavigationDestination(
             icon: Icon(Icons.build_outlined),
             selectedIcon: Icon(Icons.build),
-            label: 'Service Ticket',
+            label: 'Work Orders',
           ),
         ],
       ),
