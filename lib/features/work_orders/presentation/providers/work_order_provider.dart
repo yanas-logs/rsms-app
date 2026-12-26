@@ -83,8 +83,7 @@ class WorkOrderProvider extends ChangeNotifier {
       customerName: customerName.trim(),
       customerPhone: customerPhone.trim(),
       itemName: itemName.trim(),
-      itemIdentifier:
-      trimmedIdentifier == null || trimmedIdentifier.isEmpty
+      itemIdentifier: trimmedIdentifier == null || trimmedIdentifier.isEmpty
       ? null
       : trimmedIdentifier,
       includedAccessories:
@@ -111,6 +110,39 @@ class WorkOrderProvider extends ChangeNotifier {
 
     final updated = existing.copyWith(
       status: newStatus,
+      updatedAt: DateTime.now(),
+    );
+
+    await _repository.updateWorkOrder(updated);
+    await loadWorkOrders();
+  }
+
+  // Returns the cached work order matching [id], or `null` if missing.
+  WorkOrder? findWorkOrderById(String id) {
+    for (final order in _workOrders) {
+      if (order.id == id) {
+        return order;
+      }
+    }
+    return null;
+  }
+
+  // Updates technician notes, final cost, and status for an existing ticket.
+  Future<void> updateWorkOrderDetails({
+    required String id,
+    String? technicianNotes,
+    required double finalCost,
+    required WorkOrderStatus status,
+  }) async {
+    final existing = await _repository.getWorkOrderById(id);
+    if (existing == null) return;
+
+    final trimmedNotes = technicianNotes?.trim();
+    final updated = existing.copyWith(
+      technicianNotes:
+      trimmedNotes == null || trimmedNotes.isEmpty ? null : trimmedNotes,
+      finalCost: finalCost,
+      status: status,
       updatedAt: DateTime.now(),
     );
 
