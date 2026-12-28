@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/dashboard/presentation/screens/dashboard_screen.dart';
 import '../../features/work_orders/presentation/screens/create_work_order_screen.dart';
 import '../../features/work_orders/presentation/screens/work_orders_screen.dart';
+import '../../features/work_orders/presentation/screens/work_order_detail_screen.dart';
 
 // Application routing configuration using [GoRouter].
 class AppRouter {
@@ -27,6 +28,12 @@ class AppRouter {
       GoRoute(
         path: '/work-orders/create',
         builder: (context, state) => const CreateWorkOrderScreen(),
+      ),
+      GoRoute(
+        path: '/work-orders/:id',
+        builder: (context, state) => WorkOrderDetailScreen(
+          workOrderId: state.pathParameters['id']!,
+        ),
       ),
     ],
   );
