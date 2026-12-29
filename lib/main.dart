@@ -1,12 +1,16 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/work_orders/data/datasources/work_order_seed_datasource.dart';
 import 'features/work_orders/data/repositories/in_memory_work_order_repository.dart';
 import 'features/work_orders/presentation/providers/work_order_provider.dart';
 
 void main() {
-  final workOrderRepository = InMemoryWorkOrderRepository();
+  final workOrderRepository = InMemoryWorkOrderRepository(
+    kDebugMode ? buildInitialWorkOrderSeeds() : const [],
+  );
 
   runApp(
     MultiProvider(
